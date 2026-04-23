@@ -1,5 +1,5 @@
-import type { ApplicationRepository } from '../../ports/application-repository.port.js';
 import type { Application } from '../../domain/application.js';
+import type { ApplicationRepository } from '../../ports/application-repository.port.js';
 
 export class ReadApplicationUseCase {
   constructor(private readonly apps: ApplicationRepository) {}

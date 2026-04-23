@@ -1,4 +1,4 @@
-import { describe, it, expect } from 'vitest';
+import { describe, expect, it } from 'vitest';
 import { ReadApplicationUseCase } from '../../../../../src/core/application/applications/read-application.usecase';
 import type { ApplicationRepository } from '../../../../../src/core/ports/application-repository.port';
 
