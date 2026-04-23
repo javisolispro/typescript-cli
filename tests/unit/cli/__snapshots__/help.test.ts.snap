@@ -1,0 +1,54 @@
+// Vitest Snapshot v1, https://vitest.dev/guide/snapshot.html
+
+exports[`renderActionHelp > matches the expected format for users delete 1`] = `
+"mycli users delete — Delete a user by id
+
+Usage: mycli users delete [flags]
+
+Flags:
+  --id <string>  User id  (required)"
+`;
+
+exports[`renderActionHelp > matches the expected format for users read 1`] = `
+"mycli users read — Fetch a user by id
+
+Usage: mycli users read [flags]
+
+Flags:
+  --id <string>  User id  (required)"
+`;
+
+exports[`renderCommandHelp > matches the expected format for applications 1`] = `
+"mycli applications — Manage applications
+
+Usage: mycli applications <action> [flags]
+
+Actions:
+  read  Fetch an application by id
+
+Run 'mycli applications <action> --help' for details."
+`;
+
+exports[`renderCommandHelp > matches the expected format for users 1`] = `
+"mycli users — Manage users
+
+Usage: mycli users <action> [flags]
+
+Actions:
+  read    Fetch a user by id
+  delete  Delete a user by id
+
+Run 'mycli users <action> --help' for details."
+`;
+
+exports[`renderGlobalHelp > matches the expected format 1`] = `
+"mycli — Manage API resources from the command line (v0.1.0)
+
+Usage: mycli <command> <action> [flags]
+
+Commands:
+  users         Manage users
+  applications  Manage applications
+
+Run 'mycli <command> --help' for actions on a resource."
+`;
