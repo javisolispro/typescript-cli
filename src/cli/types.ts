@@ -1,5 +1,8 @@
 import type { Map as IMap, List } from 'immutable';
 import type { z } from 'zod';
+import type { ReadApplicationUseCase } from '../core/application/applications/read-application.usecase.js';
+import type { DeleteUserUseCase } from '../core/application/users/delete-user.usecase.js';
+import type { ReadUserUseCase } from '../core/application/users/read-user.usecase.js';
 
 export interface FlagDef {
   type: 'string' | 'number' | 'boolean';
@@ -33,4 +36,17 @@ export interface CommandEntry<F extends z.ZodTypeAny = z.ZodTypeAny> {
   handler: Handler<F>;
 }
 
-export type Registry = List<CommandEntry>;
+export interface CommandEntryBase {
+  command: string;
+  action: string;
+  flags: z.ZodTypeAny;
+  handler: (flags: unknown) => Promise<unknown>;
+}
+
+export type Registry = List<CommandEntryBase>;
+
+export interface RegistryDeps {
+  readUser: ReadUserUseCase;
+  deleteUser: DeleteUserUseCase;
+  readApplication: ReadApplicationUseCase;
+}
