@@ -1,0 +1,33 @@
+cli:
+  name: mycli
+  description: Manage API resources from the command line
+  version: 0.1.0
+
+commands:
+  users:
+    description: Manage users
+    actions:
+      read:
+        description: Fetch a user by id
+        flags:
+          id:
+            type: string
+            required: true
+            description: User id
+      delete:
+        description: Delete a user by id
+        flags:
+          id:
+            type: string
+            required: true
+            description: User id
+  applications:
+    description: Manage applications
+    actions:
+      read:
+        description: Fetch an application by id
+        flags:
+          id:
+            type: string
+            required: true
+            description: Application id
