@@ -29,21 +29,14 @@ export type Handler<F extends z.ZodTypeAny = z.ZodTypeAny> = (
   flags: z.infer<F>,
 ) => Promise<unknown>;
 
-export interface CommandEntry<F extends z.ZodTypeAny = z.ZodTypeAny> {
-  command: string;
-  action: string;
-  flags: F;
-  handler: Handler<F>;
-}
-
-export interface CommandEntryBase {
+export interface CommandEntry {
   command: string;
   action: string;
   flags: z.ZodTypeAny;
   handler: (flags: unknown) => Promise<unknown>;
 }
 
-export type Registry = List<CommandEntryBase>;
+export type Registry = List<CommandEntry>;
 
 export interface RegistryDeps {
   readUser: ReadUserUseCase;

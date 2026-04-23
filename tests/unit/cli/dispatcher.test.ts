@@ -4,7 +4,7 @@ import { z } from 'zod';
 import { Dispatcher } from '../../../src/cli/dispatcher.js';
 import { UsageError } from '../../../src/cli/errors.js';
 import { loadCommandsSpec } from '../../../src/cli/spec-loader.js';
-import type { CommandEntryBase } from '../../../src/cli/types.js';
+import type { CommandEntry } from '../../../src/cli/types.js';
 
 const spec = loadCommandsSpec('tests/fixtures/commands.valid.yaml');
 
@@ -25,7 +25,7 @@ function makeIO() {
 function makeRegistry(
   handler: (flags: unknown) => Promise<unknown> = vi.fn(async () => ({ ok: true })),
 ) {
-  const entries: CommandEntryBase[] = [
+  const entries: CommandEntry[] = [
     { command: 'users', action: 'read', flags: z.object({ id: z.string() }), handler },
     {
       command: 'users',

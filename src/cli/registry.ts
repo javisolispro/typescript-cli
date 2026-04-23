@@ -2,10 +2,10 @@ import { List } from 'immutable';
 import { makeReadApplicationHandler, readApplicationFlags } from '../handlers/applications/read.js';
 import { deleteUserFlags, makeDeleteUserHandler } from '../handlers/users/delete.js';
 import { makeReadUserHandler, readUserFlags } from '../handlers/users/read.js';
-import type { CommandEntryBase, Registry, RegistryDeps } from './types.js';
+import type { CommandEntry, Registry, RegistryDeps } from './types.js';
 
 export function buildRegistry(deps: RegistryDeps): Registry {
-  return List<CommandEntryBase>([
+  return List<CommandEntry>([
     {
       command: 'users',
       action: 'read',

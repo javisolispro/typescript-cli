@@ -4,7 +4,7 @@ import { parseFlags } from './argv-parser.js';
 import { DriftError, UsageError } from './errors.js';
 import { renderActionHelp, renderCommandHelp, renderGlobalHelp } from './help.js';
 import { suggest } from './suggest.js';
-import type { CommandEntryBase, CommandsSpec, Registry } from './types.js';
+import type { CommandEntry, CommandsSpec, Registry } from './types.js';
 
 export interface DispatcherIO {
   stdout: (chunk: string) => void;
@@ -75,7 +75,7 @@ export class Dispatcher {
 
     // Flag parsing + validation
     const entry = this.registry.find(
-      (e): e is CommandEntryBase => e.command === command && e.action === action,
+      (e): e is CommandEntry => e.command === command && e.action === action,
     );
     if (!entry) {
       throw new UsageError(`No handler registered for '${command} ${action}'`);

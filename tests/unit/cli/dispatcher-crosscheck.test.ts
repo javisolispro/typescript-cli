@@ -3,7 +3,7 @@ import { describe, expect, it } from 'vitest';
 import { z } from 'zod';
 import { Dispatcher } from '../../../src/cli/dispatcher.js';
 import { DriftError } from '../../../src/cli/errors.js';
-import type { CommandEntryBase, CommandsSpec, FlagDef } from '../../../src/cli/types.js';
+import type { CommandEntry, CommandsSpec, FlagDef } from '../../../src/cli/types.js';
 
 function makeSpec(commands: Record<string, Record<string, Record<string, FlagDef>>>): CommandsSpec {
   return {
@@ -29,7 +29,7 @@ function makeEntry(
   command: string,
   action: string,
   flags: z.ZodObject<z.ZodRawShape>,
-): CommandEntryBase {
+): CommandEntry {
   return {
     command,
     action,
